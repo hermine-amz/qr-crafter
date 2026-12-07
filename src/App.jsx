@@ -130,7 +130,7 @@ export default function App() {
                         {/* Catch-all */}
                         <Route path="*" element={<Navigate to="/" replace />} />
                     </Routes>
-                    {!isPublicProfile && <WhatsAppSupport />}
+                    {!isPublicProfile && location.pathname !== '/' && <WhatsAppSupport />}
                 </>
             )
 

@@ -9,6 +9,7 @@ import { saveAs } from "file-saver";
 import Modal from '../../components/Modal.jsx';
 import { OFFICIAL_CARD_COLORS } from '../../constants/cardColors.js';
 import Card3DVideo from '../../components/Card3DVideo.jsx';
+import AdminInbox from './AdminInbox.jsx';
 
 
 
@@ -776,6 +777,14 @@ export default function AdminDashboard() {
                     <button onClick={() => { setView('users'); setIsSidebarOpen(false); }} style={{ width: '100%', padding: '14px 16px', borderRadius: '16px', border: 'none', background: view === 'users' ? '#1A1265' : 'transparent', color: view === 'users' ? 'white' : '#64748B', fontWeight: '700', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                         <div style={{ width: 18, height: 18 }} dangerouslySetInnerHTML={{ __html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>` }} /> Utilisateurs
                     </button>
+                    <button onClick={() => { setView('commandes'); setIsSidebarOpen(false); }} style={{ width: '100%', padding: '14px 16px', borderRadius: '16px', border: 'none', background: view === 'commandes' ? '#1A1265' : 'transparent', color: view === 'commandes' ? 'white' : '#64748B', fontWeight: '700', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                        <div style={{ width: 18, height: 18 }} dangerouslySetInnerHTML={{ __html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 13H6.2z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>` }} />
+                        Commandes
+                    </button>
+                    <button onClick={() => { setView('questions'); setIsSidebarOpen(false); }} style={{ width: '100%', padding: '14px 16px', borderRadius: '16px', border: 'none', background: view === 'questions' ? '#1A1265' : 'transparent', color: view === 'questions' ? 'white' : '#64748B', fontWeight: '700', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                        <div style={{ width: 18, height: 18 }} dangerouslySetInnerHTML={{ __html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg>` }} />
+                        Questions
+                    </button>
                     <button onClick={() => { setView('requests'); setIsSidebarOpen(false); }} style={{ width: '100%', padding: '14px 16px', borderRadius: '16px', border: 'none', background: view === 'requests' ? '#1A1265' : 'transparent', color: view === 'requests' ? 'white' : '#64748B', fontWeight: '700', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                         <div style={{ width: 18, height: 18 }} dangerouslySetInnerHTML={{ __html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.5 1.5"></path><path d="M7.67 7.67L2 2"></path><path d="M2 2l1.5 7.5"></path></svg>` }} /> Demandes {requestsCount > 0 && <span style={{ background: '#EF4444', color: 'white', fontSize: '10px', padding: '2px 8px', borderRadius: '10px', marginLeft: 'auto' }}>{requestsCount}</span>}
                     </button>
@@ -846,11 +855,11 @@ export default function AdminDashboard() {
                             </button>
                             <div>
                                 <h1 style={{ fontSize: '26px', fontWeight: '900', color: '#1A1265' }}>
-                                    {view === 'users' ? 'Gestion des Utilisateurs' : (view === 'requests' ? 'Demandes de Design' : (view === 'finance' ? 'Finance & CA' : (view === 'production' ? 'Atelier Production' : (view === 'logo-studio' ? 'Logo Studio' : (view === 'social-qr' ? 'Générateur QR Social' : (view === 'mockup-3d' ? 'Studio Mockup 3D' : (view === 'marketing-studio' ? 'Marketing Studio' : (view === 'video-studio' ? 'Video Studio 3D' : (filterFolder ? currentFolder?.name : 'Tableau de bord')))))))))}
+                                    {view === 'commandes' ? 'Commandes du site' : view === 'questions' ? 'Questions des visiteurs' : view === 'users' ? 'Gestion des Utilisateurs' : (view === 'requests' ? 'Demandes de Design' : (view === 'finance' ? 'Finance & CA' : (view === 'production' ? 'Atelier Production' : (view === 'logo-studio' ? 'Logo Studio' : (view === 'social-qr' ? 'Générateur QR Social' : (view === 'mockup-3d' ? 'Studio Mockup 3D' : (view === 'marketing-studio' ? 'Marketing Studio' : (view === 'video-studio' ? 'Video Studio 3D' : (filterFolder ? currentFolder?.name : 'Tableau de bord')))))))))}
 
                                 </h1>
                                 <p style={{ color: '#64748B' }} className="desktop-only">
-                                    {view === 'users' ? 'Gérez les comptes et les profils de vos clients.' : (view === 'requests' ? 'Clients souhaitant modifier le design de leur QR.' : (view === 'finance' ? 'Suivez votre chiffre d\'affaires et vos bénéfices.' : (view === 'production' ? 'Générez des cartes en masse et préparez les supports physiques.' : (view === 'logo-studio' ? 'Personnalisez et téléchargez votre logo en haute qualité.' : (view === 'social-qr' ? 'Créez des codes QR décoratifs pour vos réseaux sociaux.' : (view === 'mockup-3d' ? 'Générez des visuels 3D premium pour vos publicités.' : (view === 'marketing-studio' ? 'Créez des affiches publicitaires automatiques pour vos cartes.' : (view === 'video-studio' ? 'Générez des vidéos 3D MP4 carrées à partir de vos designs.' : (filterFolder ? (isSubFolder ? 'Contenu de ce sous-dossier' : 'Contenu de ce dossier') : 'Gérez l\'ensemble de vos projets QR.')))))))))}
+                                    {view === 'commandes' ? 'Commandes envoyées avec le formulaire de la page d’accueil.' : view === 'questions' ? 'Questions posées avec le bouton « Une question ? ».' : view === 'users' ? 'Gérez les comptes et les profils de vos clients.' : (view === 'requests' ? 'Clients souhaitant modifier le design de leur QR.' : (view === 'finance' ? 'Suivez votre chiffre d\'affaires et vos bénéfices.' : (view === 'production' ? 'Générez des cartes en masse et préparez les supports physiques.' : (view === 'logo-studio' ? 'Personnalisez et téléchargez votre logo en haute qualité.' : (view === 'social-qr' ? 'Créez des codes QR décoratifs pour vos réseaux sociaux.' : (view === 'mockup-3d' ? 'Générez des visuels 3D premium pour vos publicités.' : (view === 'marketing-studio' ? 'Créez des affiches publicitaires automatiques pour vos cartes.' : (view === 'video-studio' ? 'Générez des vidéos 3D MP4 carrées à partir de vos designs.' : (filterFolder ? (isSubFolder ? 'Contenu de ce sous-dossier' : 'Contenu de ce dossier') : 'Gérez l\'ensemble de vos projets QR.')))))))))}
 
 
                                 </p>
@@ -953,8 +962,10 @@ export default function AdminDashboard() {
                 </div>
                 <div style={{ flex: 1, overflowY: 'auto', padding: '24px 20px 60px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '1400px', margin: '0 auto' }}>
-                        {loading && view !== 'finance' ? (
+                        {loading && !['finance', 'commandes', 'questions'].includes(view) ? (
                             <div style={{ textAlign: 'center', padding: '100px' }}>Chargement...</div>
+                        ) : view === 'commandes' || view === 'questions' ? (
+                            <AdminInbox key={view} type={view} toast={toast} />
                         ) : view === 'finance' ? (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                                 {/* KPI Cards */}
